@@ -74,7 +74,7 @@ def fill_chains(table: DesignsTable, run: Run) -> None:
     declares the target chains; the binder is whatever chain the structure has
     that is not one of them.
     """
-    from orthobinder.engines.base import read_pdb_chain_residues
+    from orthobinder.engines.base import read_cif_chain_sequences, read_pdb_chain_residues
 
     for row in table.rows:
         if not row.get("target_chains"):
@@ -84,8 +84,14 @@ def fill_chains(table: DesignsTable, run: Run) -> None:
         path = row.get("pdb_path")
         if not path:
             continue
+        resolved = run.resolve(path)
         try:
-            chains = read_pdb_chain_residues(run.resolve(path))
+            # Engines write either format; a reader that only understands PDB
+            # would silently leave every mmCIF design without a binder chain.
+            if resolved.suffix.lower() in {".cif", ".mmcif"}:
+                chains = read_cif_chain_sequences(resolved)
+            else:
+                chains = read_pdb_chain_residues(resolved)
         except Exception:
             continue
         target = set(run.config.target_chains)

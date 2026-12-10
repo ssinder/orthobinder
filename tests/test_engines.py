@@ -1056,3 +1056,28 @@ def test_bindcraft_never_inherits_the_parent_library_path(
     # Only libfix: mixing in an environment lib directory is the silent
     # cuDNN ABI segfault.
     assert job.env["LD_LIBRARY_PATH"] == str(libfix)
+
+
+def test_bindcraft2_prefers_the_complex_over_the_monomer(tmp_path: Path):
+    from orthobinder.engines.bindcraft2 import BindCraft2Adapter
+
+    root = tmp_path / "campaign"
+    monomer = root / "2_Refolded" / "BinderMonomer"
+    complexes = root / "2_Refolded" / "Complexes"
+    monomer.mkdir(parents=True)
+    complexes.mkdir(parents=True)
+    # The monomer directory sorts first, so a plain glob picks it.
+    (monomer / "d1_monomer.cif").write_text("data_x\n")
+    (complexes / "d1.cif").write_text("data_x\n")
+    adapter = BindCraft2Adapter()
+    found = adapter._find_structure(root, "d1")
+    assert found is not None
+    assert found.name == "d1.cif"
+    assert "Complexes" in found.parts
+
+
+def test_bindcraft2_structure_lookup_returns_none_when_absent(tmp_path: Path):
+    from orthobinder.engines.bindcraft2 import BindCraft2Adapter
+
+    (tmp_path / "campaign").mkdir()
+    assert BindCraft2Adapter()._find_structure(tmp_path / "campaign", "d1") is None

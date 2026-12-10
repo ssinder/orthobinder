@@ -442,11 +442,28 @@ class BindCraft2Adapter:
             return list(csv.DictReader(handle))
 
     def _find_structure(self, root: Path, design: str) -> Path | None:
-        """Locate the design structure, if BindCraft2 wrote one."""
+        """Locate the design structure, if BindCraft2 wrote one.
+
+        BindCraft2 writes both a binder monomer and the complex. Only the complex
+        can be scored as an interface, and a plain glob returns the monomer first
+        because its directory sorts earlier - which silently turns every design
+        into "no interface".
+        """
+        candidates: list[Path] = []
         for pattern in (f"{design}*.cif", f"{design}*.pdb"):
-            for candidate in sorted(root.rglob(pattern)):
-                return candidate
-        return None
+            candidates.extend(sorted(root.rglob(pattern)))
+        if not candidates:
+            return None
+
+        def rank(path: Path) -> tuple[int, str]:
+            is_monomer = path.name.endswith("_monomer.cif") or "BinderMonomer" in path.parts
+            if is_monomer:
+                return (2, str(path))
+            if "Complexes" in path.parts:
+                return (0, str(path))
+            return (1, str(path))
+
+        return sorted(candidates, key=rank)[0]
 
 
 def _strip_suffix(name: str) -> str:

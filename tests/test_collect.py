@@ -138,3 +138,31 @@ def test_fill_chains_keeps_what_the_engine_reported(tmp_path: Path):
     )
     fill_chains(table, run)
     assert table.rows[0]["binder_chains"] == "Z"
+
+
+def test_fill_chains_reads_mmcif_structures(tmp_path: Path):
+    from orthobinder.pipeline.collect import fill_chains
+    from orthobinder.run import Run, RunConfig
+
+    structure = tmp_path / "complex.cif"
+    structure.write_text(
+        "data_x\n"
+        "loop_\n"
+        "_atom_site.group_PDB\n"
+        "_atom_site.label_comp_id\n"
+        "_atom_site.label_asym_id\n"
+        "_atom_site.label_seq_id\n"
+        "_atom_site.auth_asym_id\n"
+        "_atom_site.auth_seq_id\n"
+        "ATOM ALA A 1 A 1\n"
+        "ATOM SER B 1 B 1\n"
+    )
+    run = Run.create(
+        tmp_path / "run",
+        RunConfig(name="d", target_pdb="t.pdb", target_chains=["A"]),
+    )
+    table = DesignsTable.from_rows(
+        [{"Design": "d1", "pdb_path": str(structure), "target_chains": "", "binder_chains": ""}]
+    )
+    fill_chains(table, run)
+    assert table.rows[0]["binder_chains"] == "B"
