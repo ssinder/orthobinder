@@ -33,9 +33,10 @@ dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]
 orthobinder = "orthobinder.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/orthobinder/orthobinder"
-Documentation = "https://github.com/orthobinder/orthobinder#readme"
-Source = "https://github.com/orthobinder/orthobinder"
+Homepage = "https://github.com/ssinder/orthobinder"
+Documentation = "https://github.com/ssinder/orthobinder#readme"
+Source = "https://github.com/ssinder/orthobinder"
+Issues = "https://github.com/ssinder/orthobinder/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/orthobinder"]

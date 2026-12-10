@@ -1,5 +1,7 @@
 # orthobinder
 
+[![ci](https://github.com/ssinder/orthobinder/actions/workflows/ci.yml/badge.svg)](https://github.com/ssinder/orthobinder/actions/workflows/ci.yml)
+
 **Generate with independent engines. Rescore with a model that did not design. Rank what survives.**
 
 A binder-design campaign usually fails in one of two ways: good designs are thrown
