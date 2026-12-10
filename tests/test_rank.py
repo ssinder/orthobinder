@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from orthobind.core.table import DesignsTable
-from orthobind.pipeline.rank import (
+from orthobinder.core.table import DesignsTable
+from orthobinder.pipeline.rank import (
     DEFAULT_WEIGHTS,
     RankingPolicy,
     composite_score,

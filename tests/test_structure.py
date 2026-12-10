@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("biotite")
 
-from orthobind.core import structure as st
+from orthobinder.core import structure as st
 
 
 def _atom(serial, name, res_name, chain, res_id, x, y, z, element):

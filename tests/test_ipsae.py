@@ -10,7 +10,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from orthobind.core.ipsae import (
+from orthobinder.core.ipsae import (
     calc_d0,
     calc_d0_array,
     ipsae_by_chain_pairs,

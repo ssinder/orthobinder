@@ -3,7 +3,7 @@
 #
 # Every #SBATCH directive can be overridden on the command line, e.g.
 #   sbatch --partition=debug --time=00:10:00 scripts/slurm/smoke_cpu.sbatch
-#SBATCH --job-name=orthobind-smoke-cpu
+#SBATCH --job-name=orthobinder-smoke-cpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
@@ -17,21 +17,21 @@ set -uo pipefail
 
 # Where the package lives and which interpreter to use. Both are environment
 # variables so this script carries no site-specific paths.
-ORTHOBIND_SRC=${ORTHOBIND_SRC:-$PWD/src}
-ORTHOBIND_PYTHON=${ORTHOBIND_PYTHON:-python3}
-export PYTHONPATH="$ORTHOBIND_SRC"
+ORTHOBINDER_SRC=${ORTHOBINDER_SRC:-$PWD/src}
+ORTHOBINDER_PYTHON=${ORTHOBINDER_PYTHON:-python3}
+export PYTHONPATH="$ORTHOBINDER_SRC"
 
 echo "host=$(hostname)  date=$(date)"
-"$ORTHOBIND_PYTHON" -V
+"$ORTHOBINDER_PYTHON" -V
 echo "=== import core ==="
-"$ORTHOBIND_PYTHON" -c "import orthobind, orthobind.core.ipsae, orthobind.core.interface, orthobind.core.table, orthobind.pipeline.rank; print('imports ok', orthobind.__version__)"
+"$ORTHOBINDER_PYTHON" -c "import orthobinder, orthobinder.core.ipsae, orthobinder.core.interface, orthobinder.core.table, orthobinder.pipeline.rank; print('imports ok', orthobinder.__version__)"
 
 echo "=== doctor ==="
-"$ORTHOBIND_PYTHON" -m orthobind.cli doctor || true
+"$ORTHOBINDER_PYTHON" -m orthobinder.cli doctor || true
 
 echo "=== test suite ==="
-if "$ORTHOBIND_PYTHON" -c "import pytest" 2>/dev/null; then
-  "$ORTHOBIND_PYTHON" -m pytest tests -q
+if "$ORTHOBINDER_PYTHON" -c "import pytest" 2>/dev/null; then
+  "$ORTHOBINDER_PYTHON" -m pytest tests -q
 else
   echo "pytest is not available for this interpreter; skipping the suite"
 fi

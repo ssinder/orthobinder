@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.engines.base import Job
-from orthobind.scheduler.slurm import SlurmError, SlurmOptions, render_sbatch, submit
+from orthobinder.engines.base import Job
+from orthobinder.scheduler.slurm import SlurmError, SlurmOptions, render_sbatch, submit
 
 
 def _job(tmp_path: Path, name: str = "job0", shard: str = "shard0") -> Job:

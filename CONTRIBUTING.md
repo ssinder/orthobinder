@@ -19,9 +19,9 @@ on a cluster is a change nobody can review.
   in the test itself.
 * **No machine-specific assumptions.** No absolute paths, no interpreter paths,
   no hostnames. Engine locations come from the environment; see
-  `orthobind.engines.base.EngineConfig`.
+  `orthobinder.engines.base.EngineConfig`.
 * **Provenance is explicit.** A new metric declares where it comes from in
-  `orthobind.core.table.COLUMNS`. If it is the engine grading itself, say so.
+  `orthobinder.core.table.COLUMNS`. If it is the engine grading itself, say so.
 * **Nothing executes by default.** Anything that spends GPU time is planned
   first and only run behind an explicit flag.
 * **Deviations are documented.** If you intentionally differ from a reference
@@ -29,18 +29,18 @@ on a cluster is a change nobody can review.
 
 ## Adding an engine
 
-1. Write `src/orthobind/engines/<name>.py` implementing the `Adapter`
+1. Write `src/orthobinder/engines/<name>.py` implementing the `Adapter`
    protocol: `check`, `plan`, `parse`. The adapter builds inputs and an argv
    and reads output files. It never imports the engine and never runs it.
-2. Register it in `orthobind.engines.registry`.
+2. Register it in `orthobinder.engines.registry`.
 3. Add its version pins and the upstream requirement you had to relax to
-   `orthobind.compat.pins`.
+   `orthobinder.compat.pins`.
 4. Add tests that assert on the argv, the environment and the input files the
    adapter builds, and on its parser fed synthetic output.
 
 ## Adding a metric
 
-Model-free geometry belongs in `orthobind.pipeline.score`; a rescoring output
+Model-free geometry belongs in `orthobinder.pipeline.score`; a rescoring output
 belongs in the adapter that produces it. Either way, add a `Column` to the
 schema with its provenance and, where it makes sense, its direction. The
 ranking code uses the direction to catch weights that point the wrong way.

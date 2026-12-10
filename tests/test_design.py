@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.engines.base import DesignRecord, Job
-from orthobind.pipeline.design import build_request, plan_design, plan_sequencing, request_types
-from orthobind.run import Hotspot, Run, RunConfig
+from orthobinder.engines.base import DesignRecord, Job
+from orthobinder.pipeline.design import build_request, plan_design, plan_sequencing, request_types
+from orthobinder.run import Hotspot, Run, RunConfig
 
 
 @pytest.fixture()
@@ -55,7 +55,7 @@ class _StubAdapter:
 
 
 def test_request_types_cover_every_generator(run):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     types = request_types()
     generators = {spec.name for spec in registry.list_engines() if spec.role != "rescorer"}
@@ -91,7 +91,7 @@ def test_build_request_refuses_the_sequencer(run):
 
 
 def test_plan_design_uses_the_adapter_without_running_it(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     stub = _StubAdapter()
     monkeypatch.setattr(registry, "get_engine", lambda name, env=None: stub)
@@ -101,7 +101,7 @@ def test_plan_design_uses_the_adapter_without_running_it(run, monkeypatch):
 
 
 def test_plan_sequencing_makes_one_request_per_backbone(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     stub = _StubAdapter()
     monkeypatch.setattr(registry, "get_engine", lambda name, env=None: stub)

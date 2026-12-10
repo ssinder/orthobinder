@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.core import ph
+from orthobinder.core import ph
 
 
 # A PQR line in the APBS layout pdb2pqr writes:

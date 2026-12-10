@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.core import structure as st
-from orthobind.pipeline.prep import chain_ranges, clean_target, prepare, remap_hotspots_by_order
-from orthobind.run import Hotspot, Run, RunConfig, parse_hotspots
+from orthobinder.core import structure as st
+from orthobinder.pipeline.prep import chain_ranges, clean_target, prepare, remap_hotspots_by_order
+from orthobinder.run import Hotspot, Run, RunConfig, parse_hotspots
 
 
 def _atom(serial, name, res_name, chain, res_id, x, element):

@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from orthobind.core.table import DesignsTable
-from orthobind.engines.base import DesignRecord, Job
-from orthobind.pipeline.jobs import save_jobs
-from orthobind.pipeline.rescore import (
+from orthobinder.core.table import DesignsTable
+from orthobinder.engines.base import DesignRecord, Job
+from orthobinder.pipeline.jobs import save_jobs
+from orthobinder.pipeline.rescore import (
     aggregate_rescoring,
     collect_rescore,
     design_key,
@@ -21,7 +21,7 @@ from orthobind.pipeline.rescore import (
     select_rows_for_rescoring,
     split_design_key,
 )
-from orthobind.run import Run, RunConfig
+from orthobinder.run import Run, RunConfig
 
 
 def _pae(n_a: int = 4, n_b: int = 3, cross: float = 2.0) -> tuple[np.ndarray, list[str]]:
@@ -123,7 +123,7 @@ class _StubRescorer:
 
 
 def test_plan_rescore_selects_one_model_and_names_it(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     table = DesignsTable.from_rows(
         [
@@ -142,7 +142,7 @@ def test_plan_rescore_selects_one_model_and_names_it(run, monkeypatch):
 
 
 def test_collect_rescore_merges_worst_and_mean(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     # The binder sequence must have the same length as the binder rows of the
     # PAE matrix, otherwise the residue index space cannot be resolved.
@@ -170,7 +170,7 @@ def test_collect_rescore_merges_worst_and_mean(run, monkeypatch):
 
 
 def test_stale_output_from_an_earlier_plan_is_ignored(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     table = DesignsTable.from_rows([{"Design": "d1", "Model": 1, "Sequence": "ACD"}])
     directory = run.engine_dir("boltz2", kind="rescore")
@@ -192,7 +192,7 @@ def test_stale_output_from_an_earlier_plan_is_ignored(run, monkeypatch):
 
 
 def test_collect_rescore_warns_when_no_pae_exists(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     table = DesignsTable.from_rows([{"Design": "d1", "Model": 1, "Sequence": "ACDE"}])
     directory = run.engine_dir("boltz2", kind="rescore")
@@ -225,7 +225,7 @@ def test_two_rescorers_never_share_a_column():
 
 
 def test_rescore_column_follows_the_reference_naming():
-    from orthobind.pipeline.rescore import rescore_column
+    from orthobinder.pipeline.rescore import rescore_column
 
     assert rescore_column("ipsae_min", "boltz2", "worst") == "ipsae_min_worst"
     assert rescore_column("ipsae_min", "boltz2", "mean") == "ipsae_min_mean"
@@ -235,7 +235,7 @@ def test_rescore_column_follows_the_reference_naming():
 
 
 def test_load_pae_returns_token_picks(tmp_path: Path):
-    from orthobind.pipeline.rescore import _load_pae
+    from orthobinder.pipeline.rescore import _load_pae
 
     path = tmp_path / "pae.npz"
     np.savez(path, pae=np.zeros((4, 4)), residue_token_picks=np.array([0, 2, 3, 5]))
@@ -245,7 +245,7 @@ def test_load_pae_returns_token_picks(tmp_path: Path):
 
 
 def test_load_pae_without_picks(tmp_path: Path):
-    from orthobind.pipeline.rescore import _load_pae
+    from orthobinder.pipeline.rescore import _load_pae
 
     path = tmp_path / "pae.npz"
     np.savez(path, pae=np.zeros((3, 3)))
@@ -255,7 +255,7 @@ def test_load_pae_without_picks(tmp_path: Path):
 
 
 def test_token_space_pae_is_resolved_with_the_saved_picks(run, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     table = DesignsTable.from_rows([{"Design": "d1", "Model": 1, "Sequence": "ACD"}])
     directory = run.engine_dir("boltz2", kind="rescore")

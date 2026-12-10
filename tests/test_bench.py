@@ -7,23 +7,23 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.bench.exact import (
+from orthobinder.bench.exact import (
     compare_csv,
     compare_file_sets,
     extract_designed_sequence,
     extract_iteration_lines,
     verify_exact,
 )
-from orthobind.bench.logs import parse_log
-from orthobind.bench.stats import bootstrap_ci, median, paired_differences
-from orthobind.bench.watchdog import (
+from orthobinder.bench.logs import parse_log
+from orthobinder.bench.stats import bootstrap_ci, median, paired_differences
+from orthobinder.bench.watchdog import (
     DEFAULT_CHECKS,
     WatchdogCheck,
     calibrate,
     evaluate,
     firing_check,
 )
-from orthobind.bench.yield_bench import (
+from orthobinder.bench.yield_bench import (
     ArmRun,
     count_accepted,
     pair_arms,

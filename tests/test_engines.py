@@ -20,52 +20,52 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from orthobind.engines import (
+from orthobinder.engines import (
     EngineConfig,
     ScoredDesign,
     get_engine,
     list_engines,
     unsupported_reason,
 )
-from orthobind.engines.base import (
+from orthobinder.engines.base import (
     DesignRecord,
     Hotspot,
     Job,
     read_cif_chain_sequences,
 )
-from orthobind.engines.bindcraft2 import (
+from orthobinder.engines.bindcraft2 import (
     RELAXED_GATES,
     BindCraft2Adapter,
     BindCraft2Request,
 )
-from orthobind.engines.bindcraft_v1 import (
+from orthobinder.engines.bindcraft_v1 import (
     BindCraftRequest,
     BindCraftV1Adapter,
 )
-from orthobind.engines.boltz2 import (
+from orthobinder.engines.boltz2 import (
     Boltz2Adapter,
     Boltz2Request,
     build_input_yaml,
     pick_binder_chain_id,
 )
-from orthobind.engines.esmfold2 import (
+from orthobinder.engines.esmfold2 import (
     ESMFold2Adapter,
     ESMFold2Request,
     build_input,
     residue_token_picks,
     resolve_residue_pae,
 )
-from orthobind.engines.proteinmpnn import (
+from orthobinder.engines.proteinmpnn import (
     ProteinMPNNAdapter,
     ProteinMPNNRequest,
     split_colabdesign_sequences,
 )
-from orthobind.engines.rfd4 import (
+from orthobinder.engines.rfd4 import (
     RFD4Adapter,
     RFD4Request,
     build_condition_spec,
 )
-from orthobind.engines.rfdiffusion1 import (
+from orthobinder.engines.rfdiffusion1 import (
     RFdiffusion1Adapter,
     RFdiffusion1Request,
     build_contig,
@@ -186,8 +186,8 @@ def test_engines_import_without_biotite():
         "            raise ImportError('biotite is blocked for this test')\n"
         "        return None\n"
         "sys.meta_path.insert(0, Blocker())\n"
-        "import orthobind.engines\n"
-        "import orthobind.scheduler\n"
+        "import orthobinder.engines\n"
+        "import orthobinder.scheduler\n"
         "print('ok')\n"
     )
     result = subprocess.run(
@@ -224,7 +224,7 @@ def test_registry_rejects_an_unknown_engine():
 
 def test_unsupported_engines_are_documented_with_a_reason():
     """The unsupported table is a feature: every entry explains itself."""
-    from orthobind.engines.registry import UNSUPPORTED_ENGINES
+    from orthobinder.engines.registry import UNSUPPORTED_ENGINES
 
     assert UNSUPPORTED_ENGINES, "the unsupported table must not be empty"
     for name, reason in UNSUPPORTED_ENGINES.items():
@@ -245,8 +245,8 @@ def test_getting_an_unsupported_engine_says_why():
 def test_engine_paths_come_from_the_environment(tmp_path: Path):
     """No interpreter or binary path is baked into the package."""
     env = {
-        "ORTHOBIND_BINDCRAFT_V1_PYTHON": str(tmp_path / "python"),
-        "ORTHOBIND_BINDCRAFT_V1_ROOT": str(tmp_path / "root"),
+        "ORTHOBINDER_BINDCRAFT_V1_PYTHON": str(tmp_path / "python"),
+        "ORTHOBINDER_BINDCRAFT_V1_ROOT": str(tmp_path / "root"),
     }
     adapter = get_engine("bindcraft-v1", env=env)
     assert adapter.config.python == tmp_path / "python"
@@ -771,7 +771,7 @@ def test_proteinmpnn_plan_argv(tmp_path: Path, target_pdb: Path):
     )
     job = adapter.plan(request)[0]
 
-    assert job.argv[:3] == (sys.executable, "-m", "orthobind.engines.proteinmpnn")
+    assert job.argv[:3] == (sys.executable, "-m", "orthobinder.engines.proteinmpnn")
     assert "--omit-aa" in job.argv
     assert job.argv[job.argv.index("--omit-aa") + 1] == "C"
     assert job.argv[job.argv.index("--weights") + 1] == "soluble"
@@ -916,7 +916,7 @@ def test_esmfold2_plan_runs_offline(tmp_path: Path):
     assert job.env["HF_HUB_OFFLINE"] == "1"
     assert job.env["TRANSFORMERS_OFFLINE"] == "1"
     assert job.env["HF_HOME"] == str(tmp_path / "hf")
-    assert job.argv[1:3] == ("-m", "orthobind.engines.esmfold2")
+    assert job.argv[1:3] == ("-m", "orthobinder.engines.esmfold2")
     assert job.argv[job.argv.index("--seed") + 1] == "1"
     assert (tmp_path / "out" / "inputs" / "d1.json").exists()
 

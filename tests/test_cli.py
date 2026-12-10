@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from orthobind.cli import build_parser, main
+from orthobinder.cli import build_parser, main
 
 
 def test_help_lists_the_commands(capsys):
@@ -18,7 +18,7 @@ def test_help_lists_the_commands(capsys):
 def test_version(capsys):
     with pytest.raises(SystemExit):
         main(["--version"])
-    assert "orthobind" in capsys.readouterr().out
+    assert "orthobinder" in capsys.readouterr().out
 
 
 def test_a_command_is_required():

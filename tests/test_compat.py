@@ -21,7 +21,7 @@ import json
 
 import pytest
 
-from orthobind.compat import (
+from orthobinder.compat import (
     PIN_MATRIX,
     DoctorReport,
     EnginePaths,
@@ -37,7 +37,7 @@ from orthobind.compat import (
     print_report,
     render_report,
 )
-from orthobind.compat.pins import CUDNN_PIN, JAX_PIN, NUMPY_1X_PIN
+from orthobinder.compat.pins import CUDNN_PIN, JAX_PIN, NUMPY_1X_PIN
 
 REQUIRED_ENGINES = (
     "bindcraft-v1",
@@ -231,12 +231,12 @@ def test_the_doctor_name_resolves_to_the_function_from_the_package():
     Both spellings have to work, and the function must win in the package
     namespace regardless of which import ran first.
     """
-    import orthobind.compat as compat
+    import orthobinder.compat as compat
 
     assert compat.doctor is doctor
     assert callable(compat.doctor)
     # The module itself is still importable by path.
-    from orthobind.compat.doctor import Probes as ProbesFromModule
+    from orthobinder.compat.doctor import Probes as ProbesFromModule
 
     assert ProbesFromModule is Probes
 
@@ -521,7 +521,7 @@ def test_a_healthy_host_reports_ok():
 def test_the_report_renders_to_text():
     report = doctor(probes=old_host_probes(), extra_engines=["bindcraft2"])
     text = render_report(report)
-    assert "orthobind environment doctor" in text
+    assert "orthobinder environment doctor" in text
     assert "2.17" in text
     assert "network" in text
     assert "engines" in text
@@ -542,7 +542,7 @@ def test_print_report_writes_to_the_given_stream():
     report = doctor(probes=modern_host_probes())
     buffer = io.StringIO()
     print_report(report, stream=buffer)
-    assert "orthobind environment doctor" in buffer.getvalue()
+    assert "orthobinder environment doctor" in buffer.getvalue()
 
 
 def test_main_reports_a_broken_host_with_a_non_zero_exit():
@@ -555,4 +555,4 @@ def test_main_reports_a_broken_host_with_a_non_zero_exit():
     # The skipped checks are warnings, so the host is not "ok" and the
     # command must say so through its exit code.
     assert code == 1
-    assert "orthobind environment doctor" in buffer.getvalue()
+    assert "orthobinder environment doctor" in buffer.getvalue()

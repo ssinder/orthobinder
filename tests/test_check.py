@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from orthobind.pipeline.check import check_submission, read_fasta
+from orthobinder.pipeline.check import check_submission, read_fasta
 
 
 def _submission(root: Path, sequences: list[str], ranks: list[str] | None = None) -> Path:

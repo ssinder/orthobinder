@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from orthobind.core.geometry import (
+from orthobinder.core.geometry import (
     centroid,
     contact_pairs,
     distance_matrix,

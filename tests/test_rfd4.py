@@ -10,8 +10,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from orthobind.engines.base import EngineConfig, Hotspot, Job
-from orthobind.engines.rfd4 import RFD4Adapter, RFD4Request
+from orthobinder.engines.base import EngineConfig, Hotspot, Job
+from orthobinder.engines.rfd4 import RFD4Adapter, RFD4Request
 
 
 def _target(path: Path) -> Path:

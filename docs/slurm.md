@@ -1,21 +1,21 @@
 # Running on SLURM
 
 The package never assumes it owns a machine. On a cluster, one SLURM job runs
-one planned orthobind command; the planning itself is cheap and can happen on
+one planned orthobinder command; the planning itself is cheap and can happen on
 the login node.
 
 ## The pattern
 
 ```bash
 # 1. plan and write the batch scripts - nothing is submitted
-python -m orthobind.cli rescore runs/demo --model boltz2 --top 20 --backend slurm
+python -m orthobinder.cli rescore runs/demo --model boltz2 --top 20 --backend slurm
 
 # 2. submit them
-python -m orthobind.cli rescore runs/demo --model boltz2 --top 20 \
+python -m orthobinder.cli rescore runs/demo --model boltz2 --top 20 \
     --backend slurm --slurm-partition normal --slurm-time 00:30:00 --execute
 
 # 3. merge the results afterwards, from anywhere
-python -m orthobind.cli merge runs/demo --model boltz2
+python -m orthobinder.cli merge runs/demo --model boltz2
 ```
 
 The scripts land in `<run>/slurm/`, one per planned job. `--backend slurm`
@@ -44,7 +44,7 @@ Two rules make this safe on a shared cluster:
 | `scripts/prepare_smoke_run.py` | build a one-design run from existing generator output |
 
 Both job scripts read their configuration from the environment
-(`ORTHOBIND_SRC`, `ORTHOBIND_PYTHON`, `ORTHOBIND_RUN`, `ORTHOBIND_MODEL`), so
+(`ORTHOBINDER_SRC`, `ORTHOBINDER_PYTHON`, `ORTHOBINDER_RUN`, `ORTHOBINDER_MODEL`), so
 they carry no site-specific paths. Any `#SBATCH` directive can be overridden
 on the `sbatch` command line.
 

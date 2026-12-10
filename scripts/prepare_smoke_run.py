@@ -18,9 +18,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from orthobind.core.table import DesignsTable  # noqa: E402
-from orthobind.pipeline.prep import prepare  # noqa: E402
-from orthobind.run import Run, RunConfig  # noqa: E402
+from orthobinder.core.table import DesignsTable  # noqa: E402
+from orthobinder.pipeline.prep import prepare  # noqa: E402
+from orthobinder.run import Run, RunConfig  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.core.table import DesignsTable, Provenance
-from orthobind.engines.base import DesignRecord, Job
-from orthobind.pipeline.collect import collect_records, record_to_row, self_metric_column
-from orthobind.pipeline.jobs import job_from_dict, job_to_dict, load_jobs, save_jobs
+from orthobinder.core.table import DesignsTable, Provenance
+from orthobinder.engines.base import DesignRecord, Job
+from orthobinder.pipeline.collect import collect_records, record_to_row, self_metric_column
+from orthobinder.pipeline.jobs import job_from_dict, job_to_dict, load_jobs, save_jobs
 
 
 def _job(tmp_path: Path, name: str = "j1") -> Job:
@@ -93,7 +93,7 @@ def test_collect_records_keeps_the_first_of_a_duplicate_key():
 
 
 def test_renamed_self_metric_is_not_rescorer_provenance():
-    from orthobind.core.table import COLUMN_INDEX
+    from orthobinder.core.table import COLUMN_INDEX
 
     record = DesignRecord(design_id="d1", engine="e", self_metrics={"ipsae_min": 0.9})
     table = collect_records([record])
@@ -103,8 +103,8 @@ def test_renamed_self_metric_is_not_rescorer_provenance():
 
 
 def test_fill_chains_infers_the_binder_from_the_structure(tmp_path: Path):
-    from orthobind.pipeline.collect import fill_chains
-    from orthobind.run import Run, RunConfig
+    from orthobinder.pipeline.collect import fill_chains
+    from orthobinder.run import Run, RunConfig
 
     structure = tmp_path / "backbone.pdb"
     # The binder chain comes first, as a backbone generator may write it.
@@ -126,8 +126,8 @@ def test_fill_chains_infers_the_binder_from_the_structure(tmp_path: Path):
 
 
 def test_fill_chains_keeps_what_the_engine_reported(tmp_path: Path):
-    from orthobind.pipeline.collect import fill_chains
-    from orthobind.run import Run, RunConfig
+    from orthobinder.pipeline.collect import fill_chains
+    from orthobinder.run import Run, RunConfig
 
     run = Run.create(
         tmp_path / "run",

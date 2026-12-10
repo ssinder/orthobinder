@@ -37,7 +37,7 @@ table makes visible:
 The last one is the point: the generator is perfectly happy with it, and it
 touches nothing. Geometry and the independent model both say so.
 
-The run ends with `orthobind check`, which verifies that the exported
+The run ends with `orthobinder check`, which verifies that the exported
 submission is self-consistent - FASTA and table agree row by row, ranks have no
 gaps, one structure per design.
 

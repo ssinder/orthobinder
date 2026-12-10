@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from orthobind.core.table import DesignsTable
-from orthobind.pipeline.export import export, provenance_summary
-from orthobind.pipeline.rank import RankingPolicy
-from orthobind.run import Run, RunConfig
+from orthobinder.core.table import DesignsTable
+from orthobinder.pipeline.export import export, provenance_summary
+from orthobinder.pipeline.rank import RankingPolicy
+from orthobinder.run import Run, RunConfig
 
 
 def _run(tmp_path: Path) -> Run:

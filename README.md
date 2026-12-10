@@ -1,10 +1,10 @@
-# orthobind
+# orthobinder
 
 **Generate with independent engines. Rescore with a model that did not design. Rank what survives.**
 
 A binder-design campaign usually fails in one of two ways: good designs are thrown
 away by a gate that is too strict, or bad designs are promoted because the engine
-that made them was also the model that scored them. `orthobind` is a pipeline
+that made them was also the model that scored them. `orthobinder` is a pipeline
 framework built around a single rule - *never rank on the opinion of the model
 that made the design* - and around the bookkeeping needed to make that rule
 enforceable.
@@ -43,8 +43,8 @@ installed. See [examples/quickstart](examples/quickstart/README.md).
 ## Install
 
 ```bash
-pip install orthobind                 # core: geometry, ipSAE, tables, ranking
-pip install 'orthobind[structure]'    # + biotite for structure handling
+pip install orthobinder                 # core: geometry, ipSAE, tables, ranking
+pip install 'orthobinder[structure]'    # + biotite for structure handling
 ```
 
 The core imports with nothing but numpy, so a login node with no GPU and no
@@ -54,37 +54,37 @@ model weights can still read a table and rank it.
 
 ```bash
 # 1. describe the campaign
-orthobind init runs/demo --target target.pdb --name demo \
+orthobinder init runs/demo --target target.pdb --name demo \
     --chains A --hotspots A:56,A:45 --lengths 65,100
 
 # 2. clean the target and record its real residue numbering
-orthobind prep runs/demo
+orthobinder prep runs/demo
 
 # 3. is this machine able to run the engines?
-orthobind doctor
-orthobind engines
+orthobinder doctor
+orthobinder engines
 
 # 4. design. This prints the exact commands and starts nothing.
-orthobind design runs/demo --engine bindcraft-v1 --num-designs 50
-orthobind design runs/demo --engine rfdiffusion1 --num-designs 200 --execute
+orthobinder design runs/demo --engine bindcraft-v1 --num-designs 50
+orthobinder design runs/demo --engine rfdiffusion1 --num-designs 200 --execute
 
 # 5. collect every candidate, including the ones the engine rejected
-orthobind collect runs/demo
+orthobinder collect runs/demo
 
 # 6. rescore with a model that did not design, several seeds
-orthobind rescore runs/demo --model boltz2 --seeds 1,2,3 --execute
-orthobind merge runs/demo --model boltz2
+orthobinder rescore runs/demo --model boltz2 --seeds 1,2,3 --execute
+orthobinder merge runs/demo --model boltz2
 
 # 7. add model-free interface geometry
-orthobind score runs/demo
+orthobinder score runs/demo
 
 # 8. optional: multi-target conservation and the pH proxy
-orthobind multitarget runs/demo --ph-a 5.0 --ph-b 9.0
+orthobinder multitarget runs/demo --ph-a 5.0 --ph-b 9.0
 
 # 9. rank, export and verify
-orthobind rank runs/demo --top 20 --fold-rmsd 2.0
-orthobind export runs/demo
-orthobind check runs/demo/submit
+orthobinder rank runs/demo --top 20 --fold-rmsd 2.0
+orthobinder export runs/demo
+orthobinder check runs/demo/submit
 ```
 
 Every command that spends GPU time is a **dry run by default**; `--execute` is
@@ -126,7 +126,7 @@ and it parses the output directory. The package therefore imports on a machine
 where none of the engines exist, and every adapter is testable by asserting on
 the command it *would* have run.
 
-`orthobind engines` also prints the engines that are known but documented as
+`orthobinder engines` also prints the engines that are known but documented as
 unsupported on a legacy host, each with its one-line reason. That table is a
 feature: it stops the same investigation from being repeated once per campaign.
 
@@ -140,7 +140,7 @@ work, the compatibility patches they need, and the engines that simply cannot be
 installed are written up in
 [docs/compat-centos7.md](docs/compat-centos7.md).
 
-`orthobind doctor` checks the machine you are actually on: glibc, Python, GPU
+`orthobinder doctor` checks the machine you are actually on: glibc, Python, GPU
 visibility, which package and model hosts are reachable, and what each engine is
 missing - with an action for every finding.
 

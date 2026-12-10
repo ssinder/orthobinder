@@ -13,8 +13,8 @@ from typing import Any, TextIO
 
 import pytest
 
-from orthobind.engines.base import Job
-from orthobind.scheduler.gpus import (
+from orthobinder.engines.base import Job
+from orthobinder.scheduler.gpus import (
     GpuStatus,
     NvidiaSmiNotFound,
     detect_free_gpus,
@@ -22,7 +22,7 @@ from orthobind.scheduler.gpus import (
     parse_gpu_status,
     query_gpus,
 )
-from orthobind.scheduler.queue import JobQueue
+from orthobinder.scheduler.queue import JobQueue
 
 
 class FakeProcess:

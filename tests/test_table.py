@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from orthobind.core.table import (
+from orthobinder.core.table import (
     COLUMN_INDEX,
     COLUMNS,
     DesignsTable,

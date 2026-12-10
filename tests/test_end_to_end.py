@@ -20,16 +20,16 @@ import pytest
 
 pytest.importorskip("biotite")
 
-from orthobind.core.table import DesignsTable
-from orthobind.engines.base import DesignRecord, Job
-from orthobind.pipeline.collect import collect_run
-from orthobind.pipeline.export import export
-from orthobind.pipeline.jobs import save_jobs
-from orthobind.pipeline.prep import prepare
-from orthobind.pipeline.rank import RankingPolicy, rank
-from orthobind.pipeline.rescore import collect_rescore
-from orthobind.pipeline.score import score_run
-from orthobind.run import Hotspot, Run, RunConfig
+from orthobinder.core.table import DesignsTable
+from orthobinder.engines.base import DesignRecord, Job
+from orthobinder.pipeline.collect import collect_run
+from orthobinder.pipeline.export import export
+from orthobinder.pipeline.jobs import save_jobs
+from orthobinder.pipeline.prep import prepare
+from orthobinder.pipeline.rank import RankingPolicy, rank
+from orthobinder.pipeline.rescore import collect_rescore
+from orthobinder.pipeline.score import score_run
+from orthobinder.run import Hotspot, Run, RunConfig
 
 
 def _atom(serial, name, res_name, chain, res_id, x, y, z, element):
@@ -109,7 +109,7 @@ class _Rescorer:
 
 
 def test_golden_path(tmp_path: Path, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     target = _write_target(tmp_path / "target.pdb")
     complex_path = _write_complex(tmp_path / "design.pdb")
@@ -186,7 +186,7 @@ def test_golden_path(tmp_path: Path, monkeypatch):
 
 
 def test_golden_path_refuses_to_rank_without_rescoring(tmp_path: Path, monkeypatch):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     target = _write_target(tmp_path / "target.pdb")
     complex_path = _write_complex(tmp_path / "design.pdb")

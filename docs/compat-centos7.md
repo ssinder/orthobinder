@@ -11,7 +11,7 @@ below follows from that one fact.
 The pins below are also available as data:
 
 ```python
-from orthobind.compat import PIN_MATRIX, doctor, get_engine_pin
+from orthobinder.compat import PIN_MATRIX, doctor, get_engine_pin
 
 get_engine_pin("bindcraft2").packages  # every pin, with the reason for it
 doctor()                                # check the host you are on
@@ -116,7 +116,7 @@ Two corollaries worth keeping in mind:
 ## 3. The pin matrix
 
 The matrix below is the practical summary. The same data is available
-programmatically as `orthobind.compat.PIN_MATRIX`, with a reason string
+programmatically as `orthobinder.compat.PIN_MATRIX`, with a reason string
 attached to every engine and every individual package pin.
 
 ### BindCraft v1
@@ -515,7 +515,7 @@ inherits this cluster will not read your shell history.
 ## 7. The doctor
 
 ```python
-from orthobind.compat import doctor, print_report
+from orthobinder.compat import doctor, print_report
 
 print_report(doctor())
 ```
@@ -531,7 +531,7 @@ All external lookups go through an injectable `Probes` bundle, so the
 report is a pure function of what it observed:
 
 ```python
-from orthobind.compat import Probes, doctor
+from orthobinder.compat import Probes, doctor
 
 probes = Probes(
     glibc_version=lambda: "2.17",
@@ -550,11 +550,11 @@ The command line entry point is `main()`, which prints the report and exits
 non-zero when something is wrong:
 
 ```bash
-python -c "from orthobind.compat.doctor import main; main()"
+python -c "from orthobinder.compat.doctor import main; main()"
 ```
 
 It takes `--no-network` and `--no-gpu` for hosts where those probes are
-not wanted or not possible. The package's own `orthobind doctor` command
+not wanted or not possible. The package's own `orthobinder doctor` command
 calls `doctor()` and `render_report()` directly.
 
 ---
@@ -562,7 +562,7 @@ calls `doctor()` and `render_report()` directly.
 ## 8. A worked example of the reference layout
 
 The layout below is an **example** of how one cluster was arranged. It is
-illustrative, not a specification, and nothing in `orthobind` depends on
+illustrative, not a specification, and nothing in `orthobinder` depends on
 it — every path here is supplied by the caller.
 
 ```
@@ -597,7 +597,7 @@ live:
 1. `ldd --version` — if glibc < 2.28, every `manylinux_2_28` wheel is out.
 2. `gcc --version` — below GCC 5, source builds of anything modern are out.
 3. `nvidia-smi` — no device, no design run.
-4. `python -V` — 3.10 or newer for orthobind itself; check each engine
+4. `python -V` — 3.10 or newer for orthobinder itself; check each engine
    separately, they disagree.
 5. Check the five hosts from section 6 and note which are blocked.
 6. Build the environments with the pins from section 3, family by family.

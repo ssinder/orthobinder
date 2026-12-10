@@ -6,7 +6,7 @@ happened. Nothing here runs an engine.
 
 ## 1. Yield, not speed
 
-`orthobind bench yield --manifest runs.json`
+`orthobinder bench yield --manifest runs.json`
 
 The primary metric is **submittable designs per GPU hour**. A setting that is
 faster per trajectory but kills trajectories earlier looks good on a stopwatch
@@ -41,8 +41,8 @@ Three details make the comparison honest:
 
 ## 2. Early-abort rules
 
-`orthobind bench watchdog --logs "runs/*/logs/*.log" [--check 35:cur:0.55]`
-`orthobind bench watchdog --logs "runs/*/logs/*.log" --calibrate`
+`orthobinder bench watchdog --logs "runs/*/logs/*.log" [--check 35:cur:0.55]`
+`orthobinder bench watchdog --logs "runs/*/logs/*.log" --calibrate`
 
 A stage-1 watchdog aborts a trajectory at iteration K when its confidence is
 below a threshold. The trade is asymmetric: a false abort destroys a design, a
@@ -54,7 +54,7 @@ aborts" to mean anything - which is the mistake that makes a rule look safe.
 
 ## 3. Exactness
 
-`orthobind bench exact --a runs/stock --b runs/fast`
+`orthobinder bench exact --a runs/stock --b runs/fast`
 
 When an optimisation claims to be numerically identical, "it looks the same" is
 not evidence. Files are compared by hash, CSVs field by field with the volatile

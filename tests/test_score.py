@@ -8,9 +8,9 @@ import pytest
 
 pytest.importorskip("biotite")
 
-from orthobind.core.table import DesignsTable
-from orthobind.pipeline.score import resolve_hotspots, score_run
-from orthobind.run import Hotspot, Run, RunConfig
+from orthobinder.core.table import DesignsTable
+from orthobinder.pipeline.score import resolve_hotspots, score_run
+from orthobinder.run import Hotspot, Run, RunConfig
 
 
 def _atom(serial, name, res_name, chain, res_id, x, y, z, element):
@@ -151,7 +151,7 @@ def test_no_chain_information_anywhere_is_reported(tmp_path: Path):
 
 
 def test_resolve_hotspots_direct_and_declared(tmp_path: Path):
-    from orthobind.core import structure as st
+    from orthobinder.core import structure as st
 
     original = _complex(tmp_path / "orig.pdb", target_first=18)
     atoms = st.read_structure(original)

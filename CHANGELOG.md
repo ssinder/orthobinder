@@ -10,11 +10,11 @@ All notable changes to this project are documented here. The format follows
 
 - Offline quickstart that runs the whole pipeline on synthetic data
   (`examples/quickstart/demo.py`).
-- `orthobind bench`: yield per GPU hour, paired A/B with bootstrap intervals,
+- `orthobinder bench`: yield per GPU hour, paired A/B with bootstrap intervals,
   watchdog rule calibration, bit-exact comparison.
-- `orthobind check`: self-check of an exported submission.
-- `orthobind policy`: show and set the ranking policy stored in `run.yaml`.
-- `orthobind sequence`: sequence design for backbones from a backbone-only
+- `orthobinder check`: self-check of an exported submission.
+- `orthobinder policy`: show and set the ranking policy stored in `run.yaml`.
+- `orthobinder sequence`: sequence design for backbones from a backbone-only
   engine.
 - SLURM backend (`--backend slurm`), dry run by default.
 - `scripts/engines/rfd4_generate.py`: compatibility shims that let RFD4-Proteina

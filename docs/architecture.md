@@ -3,7 +3,7 @@
 ## The shape of the package
 
 ```
-src/orthobind/
+src/orthobinder/
 |-- core/            dependency-light kernels, no I/O policy, no engines
 |   |-- geometry.py     Kabsch, RMSD, contacts, distance matrices
 |   |-- structure.py    PDB/mmCIF reading, chain and residue bookkeeping

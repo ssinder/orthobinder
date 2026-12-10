@@ -25,9 +25,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from orthobind.cli import main  # noqa: E402
-from orthobind.pipeline.jobs import save_jobs  # noqa: E402
-from orthobind.engines.base import Job  # noqa: E402
+from orthobinder.cli import main  # noqa: E402
+from orthobinder.pipeline.jobs import save_jobs  # noqa: E402
+from orthobinder.engines.base import Job  # noqa: E402
 
 TARGET_FIRST_RESIDUE = 18
 TARGET_LENGTH = 20
@@ -192,7 +192,7 @@ def run(argv: list[str]) -> None:
         ["prep", str(run_dir)],
     ]
     for step in steps:
-        print("\n$ orthobind " + " ".join(step))
+        print("\n$ orthobinder " + " ".join(step))
         if main(step) != 0:
             raise SystemExit("step failed")
 
@@ -209,7 +209,7 @@ def run(argv: list[str]) -> None:
         ["export", str(run_dir)],
         ["check", str(run_dir / "submit")],
     ):
-        print("\n$ orthobind " + " ".join(step))
+        print("\n$ orthobinder " + " ".join(step))
         if main(step) != 0:
             raise SystemExit("step failed")
 

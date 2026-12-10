@@ -4,25 +4,25 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import orthobind
-from orthobind.engines import registry
-from orthobind.engines.esmfold2 import ESMFold2Request
+import orthobinder
+from orthobinder.engines import registry
+from orthobinder.engines.esmfold2 import ESMFold2Request
 
 
 def test_python_paths_default_to_this_package():
     adapter = registry.get_engine("esmfold2", env={})
-    expected = Path(orthobind.__file__).resolve().parent.parent
+    expected = Path(orthobinder.__file__).resolve().parent.parent
     assert adapter.config.python_paths == (expected,)
 
 
 def test_python_paths_can_be_overridden():
     adapter = registry.get_engine(
-        "esmfold2", env={"ORTHOBIND_ESMFOLD2_PYTHONPATH": "/opt/orthobind/src"}
+        "esmfold2", env={"ORTHOBINDER_ESMFOLD2_PYTHONPATH": "/opt/orthobinder/src"}
     )
     # The caller's path comes first; the package root is still appended, because
-    # the job runs "python -m orthobind.engines.<name>".
-    assert adapter.config.python_paths[0] == Path("/opt/orthobind/src")
-    assert adapter.config.python_paths[-1] == Path(orthobind.__file__).resolve().parent.parent
+    # the job runs "python -m orthobinder.engines.<name>".
+    assert adapter.config.python_paths[0] == Path("/opt/orthobinder/src")
+    assert adapter.config.python_paths[-1] == Path(orthobinder.__file__).resolve().parent.parent
 
 
 def test_esmfold2_job_environment_can_import_the_package(tmp_path: Path):
@@ -34,7 +34,7 @@ def test_esmfold2_job_environment_can_import_the_package(tmp_path: Path):
     )
     env = adapter._env_for(request)
     assert "PYTHONPATH" in env
-    assert str(Path(orthobind.__file__).resolve().parent.parent) in env["PYTHONPATH"]
+    assert str(Path(orthobinder.__file__).resolve().parent.parent) in env["PYTHONPATH"]
     # Offline by design: the compute host cannot reach the hub.
     assert env["HF_HUB_OFFLINE"] == "1"
 
@@ -51,8 +51,8 @@ def test_an_unsupported_engine_explains_itself():
 def test_rfdiffusion_never_contradicts_itself_about_determinism(tmp_path: Path):
     import sys
 
-    from orthobind.engines.base import EngineConfig
-    from orthobind.engines.rfdiffusion1 import RFdiffusion1Adapter, RFdiffusion1Request
+    from orthobinder.engines.base import EngineConfig
+    from orthobinder.engines.rfdiffusion1 import RFdiffusion1Adapter, RFdiffusion1Request
 
     kit = tmp_path / "kit"
     (kit / "stock" / "rfdiffusion-abc").mkdir(parents=True)
@@ -86,7 +86,7 @@ def test_rfdiffusion_never_contradicts_itself_about_determinism(tmp_path: Path):
 
 
 def test_cif_reader_ignores_loops_after_atom_site(tmp_path: Path):
-    from orthobind.engines.base import read_cif_chain_sequences
+    from orthobinder.engines.base import read_cif_chain_sequences
 
     cif = tmp_path / "generated.cif"
     cif.write_text(

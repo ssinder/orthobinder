@@ -22,7 +22,7 @@ import pytest
 
 pytest.importorskip("biotite")
 
-from orthobind.core import conservation as cons
+from orthobinder.core import conservation as cons
 
 ONE_TO_THREE = {
     "A": "ALA",

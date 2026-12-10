@@ -14,7 +14,7 @@ pytest.importorskip("biotite")
 
 import biotite.structure as struc
 
-from orthobind.core.interface import (
+from orthobinder.core.interface import (
     HOTSPOT_CUTOFF,
     NegativeInterfaceAreaWarning,
     buried_binder_residues,
@@ -24,7 +24,7 @@ from orthobind.core.interface import (
     score_complex,
     score_interface,
 )
-from orthobind.core.structure import ResidueKey
+from orthobinder.core.structure import ResidueKey
 
 
 def _atom_array(records):

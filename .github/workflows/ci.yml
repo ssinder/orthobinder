@@ -24,7 +24,7 @@ jobs:
       - name: Lint
         run: ruff check src tests
       - name: Test with coverage
-        run: pytest -q --cov=orthobind --cov-report=term --cov-fail-under=75
+        run: pytest -q --cov=orthobinder --cov-report=term --cov-fail-under=75
 
   no-extras:
     # The core must import and the pure-python tests must pass without the
@@ -41,6 +41,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
       - name: Import the core
-        run: python -c "import orthobind, orthobind.core.geometry, orthobind.core.ipsae, orthobind.core.table, orthobind.pipeline.rank"
+        run: python -c "import orthobinder, orthobinder.core.geometry, orthobinder.core.ipsae, orthobinder.core.table, orthobinder.pipeline.rank"
       - name: Test the parts that need no structure backend
         run: pytest -q tests/test_geometry.py tests/test_ipsae.py tests/test_table.py tests/test_rank.py tests/test_export.py

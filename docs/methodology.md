@@ -1,6 +1,6 @@
 # Why orthogonal binder design
 
-This document is the argument behind the design of `orthobind`. If you disagree
+This document is the argument behind the design of `orthobinder`. If you disagree
 with it, the code is arranged so that you can change the policy without touching
 the machinery.
 
@@ -28,7 +28,7 @@ let a model that was never part of the design process decide.
 
 ## 2. Orthogonality: three independent lines of evidence
 
-`orthobind` treats every metric as a claim with a source, recorded in the
+`orthobinder` treats every metric as a claim with a source, recorded in the
 column schema itself:
 
 | Provenance | Meaning | Weight in ranking |
@@ -99,7 +99,7 @@ identity alone therefore leaves one scaffold occupying several slots in a
 shortlist, and a shortlist that is really one design six times is a wasted
 experiment.
 
-`orthobind` deduplicates twice: by sequence identity, and optionally by
+`orthobinder` deduplicates twice: by sequence identity, and optionally by
 fold-level C-alpha RMSD after superposition. The fold-level pass is deliberately
 conservative: unequal-length comparisons must align over a minimum fraction of
 both chains *and* pass an identity threshold, otherwise the pair is declared
@@ -109,7 +109,7 @@ fold twice only wastes a slot. Prefer the second error.
 ## 6. Multi-target conservation and pH, honestly
 
 When a campaign must bind several variants of a target, the interface should
-land on residues that are conserved across them. `orthobind` computes that
+land on residues that are conserved across them. `orthobinder` computes that
 fraction from alignments and surface accessibility - a model-free measurement.
 
 pH is different, and the honest statement is short: **structure predictors do

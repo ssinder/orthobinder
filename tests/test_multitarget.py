@@ -8,9 +8,9 @@ import pytest
 
 pytest.importorskip("biotite")
 
-from orthobind.core.table import DesignsTable
-from orthobind.pipeline.multitarget import multitarget_ph
-from orthobind.run import Run, RunConfig
+from orthobinder.core.table import DesignsTable
+from orthobinder.pipeline.multitarget import multitarget_ph
+from orthobinder.run import Run, RunConfig
 
 
 def _atom(serial, name, res_name, chain, res_id, x, y, z, element):
@@ -108,7 +108,7 @@ def test_conservation_drops_when_the_interface_is_substituted(run, tmp_path):
 
 
 def test_ph_is_reported_as_skipped_when_the_tool_is_missing(run, tmp_path, monkeypatch):
-    from orthobind.core import ph as ph_module
+    from orthobinder.core import ph as ph_module
 
     monkeypatch.setattr(ph_module, "pdb2pqr_available", lambda interpreter=None: False)
     result = multitarget_ph(run, _table(tmp_path, run))
@@ -118,7 +118,7 @@ def test_ph_is_reported_as_skipped_when_the_tool_is_missing(run, tmp_path, monke
 
 
 def test_ph_columns_are_written_when_the_tool_is_present(run, tmp_path, monkeypatch):
-    from orthobind.core import ph as ph_module
+    from orthobinder.core import ph as ph_module
 
     class _Delta:
         d_net_charge = 1.25

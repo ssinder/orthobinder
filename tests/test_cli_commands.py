@@ -13,10 +13,10 @@ import pytest
 
 pytest.importorskip("biotite")
 
-from orthobind.cli import main
-from orthobind.core.table import DesignsTable
-from orthobind.engines.base import DesignRecord, Job
-from orthobind.pipeline.jobs import save_jobs
+from orthobinder.cli import main
+from orthobinder.core.table import DesignsTable
+from orthobinder.engines.base import DesignRecord, Job
+from orthobinder.pipeline.jobs import save_jobs
 
 
 def _atom(serial, name, res_name, chain, res_id, x, y, z, element):
@@ -147,7 +147,7 @@ def test_status_without_rescoring_says_so(run_dir: Path, tmp_path: Path, capsys)
 
 
 def test_design_dry_run_plans_and_persists_jobs(run_dir: Path, monkeypatch, capsys):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     adapter = _Adapter()
     monkeypatch.setattr(registry, "get_engine", lambda name, env=None: adapter)
@@ -160,7 +160,7 @@ def test_design_dry_run_plans_and_persists_jobs(run_dir: Path, monkeypatch, caps
 
 
 def test_design_execute_without_a_gpu_stops(run_dir: Path, monkeypatch):
-    from orthobind.scheduler import gpus
+    from orthobinder.scheduler import gpus
 
     def boom(*args, **kwargs):
         raise gpus.NvidiaSmiNotFound("no nvidia-smi")
@@ -171,7 +171,7 @@ def test_design_execute_without_a_gpu_stops(run_dir: Path, monkeypatch):
 
 
 def test_collect_writes_the_designs_table(run_dir: Path, tmp_path: Path, monkeypatch, capsys):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     complex_path = _complex(tmp_path / "design.pdb")
     directory = run_dir / "design" / "stubgen"
@@ -208,7 +208,7 @@ def test_merge_without_results_leaves_the_table_alone(run_dir: Path, tmp_path: P
 
 
 def test_rescore_dry_run_plans_jobs(run_dir: Path, tmp_path: Path, monkeypatch, capsys):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     table = _designs(run_dir, tmp_path)
     table.to_csv(run_dir / "tables" / "designs.csv")
@@ -251,7 +251,7 @@ def test_engines_command_lists_supported_and_unsupported(capsys):
 
 def test_doctor_command_runs(capsys):
     assert main(["doctor"]) == 0
-    assert "orthobind environment doctor" in capsys.readouterr().out
+    assert "orthobinder environment doctor" in capsys.readouterr().out
 
 
 def test_policy_show_prints_the_defaults(run_dir: Path, capsys):
@@ -317,7 +317,7 @@ def test_init_records_variants(tmp_path: Path):
 
 
 def test_slurm_backend_dry_run_writes_scripts(run_dir: Path, tmp_path: Path, monkeypatch, capsys):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     table = _designs(run_dir, tmp_path)
     table.to_csv(run_dir / "tables" / "designs.csv")
@@ -351,8 +351,8 @@ def test_slurm_backend_dry_run_writes_scripts(run_dir: Path, tmp_path: Path, mon
 
 
 def test_slurm_backend_execute_submits(run_dir: Path, tmp_path: Path, monkeypatch, capsys):
-    from orthobind.engines import registry
-    from orthobind.scheduler import slurm
+    from orthobinder.engines import registry
+    from orthobinder.scheduler import slurm
 
     class _Result:
         returncode = 0
@@ -372,7 +372,7 @@ def test_slurm_backend_execute_submits(run_dir: Path, tmp_path: Path, monkeypatc
 def test_slurm_options_come_from_run_yaml(run_dir: Path, tmp_path: Path, monkeypatch, capsys):
     import yaml
 
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     data = yaml.safe_load((run_dir / "run.yaml").read_text())
     data["slurm"] = {"partition": "debug", "time": "00:05:00", "gpus_per_job": 2}
@@ -388,7 +388,7 @@ def test_slurm_options_come_from_run_yaml(run_dir: Path, tmp_path: Path, monkeyp
 
 
 def test_sequence_plans_one_job_per_backbone(run_dir: Path, tmp_path: Path, monkeypatch, capsys):
-    from orthobind.engines import registry
+    from orthobinder.engines import registry
 
     backbones = run_dir / "design" / "rfdiffusion1" / "shard0"
     backbones.mkdir(parents=True)

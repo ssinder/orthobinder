@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from orthobind.core.fold import (
+from orthobinder.core.fold import (
     FoldDesign,
     align_sequences,
     aligned_pairs,
@@ -127,7 +127,7 @@ def test_sequence_identity_of_a_short_sequence_inside_a_long_one():
 
 
 def test_a_shared_core_with_different_ends_is_not_a_duplicate():
-    from orthobind.core.fold import dedupe_sequences
+    from orthobinder.core.fold import dedupe_sequences
 
     a = "MNPQRSTVWYACDE"
     b = "GHIKLMNPQRSTVWY"

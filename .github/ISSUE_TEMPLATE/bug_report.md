@@ -19,12 +19,12 @@ paste the command and the output
 
 ## Environment
 
-- orthobind version:
+- orthobinder version:
 - Python version:
 - OS / glibc:
 - Engine involved, if any:
 
-## Output of `orthobind doctor`
+## Output of `orthobinder doctor`
 
 ```
 ```
