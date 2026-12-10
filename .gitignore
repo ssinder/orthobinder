@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Run artefacts: a pipeline run is data, never source.
+runs/
+results/
+work/
+*.pdb
+*.cif
+*.fasta
+*.fa
+*.csv
+!tests/fixtures/**
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orthobind"
+version = "0.1.0"
+description = "Orthogonal binder design: run several independent design engines, rescore with a different model, rank what survives."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "orthobind contributors" }]
+keywords = ["protein design", "binder design", "minibinder", "ipSAE", "protein structure", "bioinformatics"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+  "numpy>=1.24,<3",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# Structure parsing and geometry.
+structure = ["biotite>=0.41"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]
+
+[project.scripts]
+orthobind = "orthobind.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/orthobind/orthobind"
+Documentation = "https://github.com/orthobind/orthobind#readme"
+Source = "https://github.com/orthobind/orthobind"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orthobind"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "slow: tests that take more than a few seconds",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+  "E501",
+  # zip() strictness: every zip in this package pairs sequences that are
+  # validated to have equal length before the call, so strict=True would only
+  # add noise.
+  "B905",
+]
