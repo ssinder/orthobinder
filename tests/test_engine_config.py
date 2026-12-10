@@ -115,3 +115,35 @@ def test_cif_reader_ignores_loops_after_atom_site(tmp_path: Path):
     )
     sequences = read_cif_chain_sequences(cif)
     assert sequences == {"A": "AG", "B": "S"}
+
+
+def test_proteinmpnn_check_requires_a_real_colabdesign(tmp_path: Path):
+    import sys
+
+    from orthobinder.engines.base import EngineConfig
+    from orthobinder.engines.proteinmpnn import ProteinMPNNAdapter
+
+    weights = tmp_path / "weights"
+    weights.mkdir()
+    # A path that exists but holds no colabdesign package must not pass: the
+    # registry appends this package's own root, which always exists.
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    adapter = ProteinMPNNAdapter(
+        config=EngineConfig(
+            python=Path(sys.executable), python_paths=(empty,), weights=weights
+        )
+    )
+    report = adapter.check({})
+    assert any("colabdesign" in item for item in report.missing)
+
+    checkout = tmp_path / "ColabDesign"
+    (checkout / "colabdesign").mkdir(parents=True)
+    adapter = ProteinMPNNAdapter(
+        config=EngineConfig(
+            python=Path(sys.executable), python_paths=(empty, checkout), weights=weights
+        )
+    )
+    report = adapter.check({})
+    assert not any("colabdesign" in item for item in report.missing)
+    assert report.found["colabdesign"] == str(checkout)

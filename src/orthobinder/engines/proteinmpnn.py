@@ -131,15 +131,22 @@ class ProteinMPNNAdapter:
             if not Path(python).exists():
                 missing.append(f"python (missing: {python})")
 
-        if not self.config.python_paths:
-            missing.append("colabdesign (set ORTHOBINDER_PROTEINMPNN_PYTHONPATH)")
+        # A path only counts when it actually contains the ColabDesign package.
+        # The registry always appends this package's own root to the search
+        # path, so "some path exists" would report a false all-clear.
+        colabdesign = None
+        for path in self.config.python_paths:
+            candidate = Path(path)
+            if (candidate / "colabdesign").is_dir():
+                colabdesign = candidate
+                break
+        if colabdesign is None:
+            missing.append(
+                "colabdesign (no configured path contains a colabdesign package; "
+                "set ORTHOBINDER_PROTEINMPNN_PYTHONPATH)"
+            )
         else:
-            for path in self.config.python_paths:
-                if Path(path).is_dir():
-                    found["colabdesign"] = str(path)
-                    break
-            else:
-                missing.append("colabdesign (none of the configured paths exist)")
+            found["colabdesign"] = str(colabdesign)
 
         if self.config.weights is None:
             missing.append("weights")

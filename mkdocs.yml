@@ -1,0 +1,44 @@
+site_name: orthobinder
+site_description: >-
+  Orthogonal binder design: generate with independent engines, rescore with a
+  model that did not design, rank what survives.
+site_url: https://ssinder.github.io/orthobinder/
+repo_url: https://github.com/ssinder/orthobinder
+repo_name: ssinder/orthobinder
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Methodology: methodology.md
+  - Architecture: architecture.md
+  - Engines: engines.md
+  - Running on SLURM: slurm.md
+  - Measuring a campaign: bench.md
+  - Legacy HPC: compat-centos7.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
