@@ -526,6 +526,23 @@ def cmd_bench(args: argparse.Namespace) -> int:
         print(json.dumps(evaluate(trajectories, checks).as_dict(), indent=2))
         return 0
 
+    if args.what == "crosscheck":
+        from orthobinder.bench.crosscheck import compare_tables
+        from orthobinder.core.table import DesignsTable
+
+        ours = DesignsTable.from_csv(args.ours)
+        reference = DesignsTable.from_csv(args.reference)
+        columns = [c.strip() for c in (args.columns or "").split(",") if c.strip()] or None
+        report = compare_tables(
+            ours,
+            reference,
+            columns=columns,
+            tolerance=args.tolerance,
+            relative=args.relative,
+        )
+        print(report.render())
+        return 0 if report.ok else 1
+
     if args.what == "exact":
         from orthobinder.bench.exact import verify_exact
 
@@ -687,7 +704,11 @@ def build_parser() -> argparse.ArgumentParser:
     policy.set_defaults(func=cmd_policy)
 
     bench = sub.add_parser("bench", help="measure runs: yield, watchdog rules, exactness")
-    bench.add_argument("what", choices=["yield", "watchdog", "exact"])
+    bench.add_argument("what", choices=["yield", "watchdog", "exact", "crosscheck"])
+    bench.add_argument("--reference", default=None, help="crosscheck: the other table")
+    bench.add_argument("--columns", default=None, help="crosscheck: metrics to compare")
+    bench.add_argument("--tolerance", type=float, default=1e-6, help="crosscheck: allowed difference")
+    bench.add_argument("--relative", action="store_true", help="crosscheck: tolerance is relative")
     bench.add_argument("--manifest", default=None, help="yield: JSON manifest of runs")
     bench.add_argument("--base-dir", default=".", help="yield: root for manifest paths")
     bench.add_argument("--logs", default=None, help="watchdog: glob of run logs")

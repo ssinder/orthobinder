@@ -114,3 +114,11 @@ def test_plan_sequencing_makes_one_request_per_backbone(run, monkeypatch):
 def test_plan_sequencing_needs_backbones(run):
     with pytest.raises(ValueError, match="no backbones"):
         plan_sequencing(run, [])
+
+
+def test_bindcraft2_project_folder_is_left_to_the_adapter(run):
+    request = build_request(run, "bindcraft2")
+    # The adapter defaults it to <shard>/campaign; a folder outside the shard
+    # would make the campaign tables unfindable at parse time.
+    assert request.project_folder is None
+    assert request.campaign_name == "demo"

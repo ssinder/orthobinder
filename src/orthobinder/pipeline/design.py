@@ -100,7 +100,9 @@ def build_request(
             options.setdefault("binder_name", binder_chains[0])
     elif canonical == "bindcraft2":
         options.setdefault("campaign_name", run.config.name)
-        options.setdefault("project_folder", run.engine_dir(canonical))
+        # project_folder is deliberately left to the adapter: the campaign has
+        # to live inside the shard directory, or its tables cannot be found
+        # afterwards, and a shard directory only exists once a job is planned.
     elif canonical == "proteinmpnn":
         raise ValueError(
             "proteinmpnn sequences an existing backbone; use plan_sequencing()"

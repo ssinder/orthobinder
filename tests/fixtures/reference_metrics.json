@@ -1,0 +1,27 @@
+{
+  "pdb": "crosscheck_complex.pdb",
+  "target_chains": [
+    "A"
+  ],
+  "binder_chains": [
+    "B"
+  ],
+  "hotspots": [
+    {
+      "chain": "A",
+      "resnum": 20
+    }
+  ],
+  "metrics": {
+    "interface_area": 613.9,
+    "interface_area_frac": 0.6611,
+    "n_contact_pairs": 23,
+    "n_interface_residues": 8,
+    "frac_binder_buried": 0.0,
+    "n_hbonds": 15,
+    "n_clashes": 16,
+    "hotspot_fraction": 1.0,
+    "n_hotspots_hit": 1,
+    "n_hotspots_total": 1
+  }
+}
